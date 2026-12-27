@@ -1,73 +1,44 @@
 # RupEasy
 
-RupEasy is a project designed to streamline and simplify your financial management and money tracking. Whether you're looking for a personal expense tracker, a budgeting tool, or a simple way to keep your financial records organized, RupEasy provides an easy-to-use interface and robust features.
+**A small-loan website that connects borrowers with lenders.** It is a learning project, built with HTML, CSS and JavaScript, a Node.js and MongoDB API, and a small Python service for credit scores.
 
-## Features
+## What it does
 
-- Track daily, weekly, and monthly income and expenses
-- Categorize transactions for better insights
-- View detailed reports and summaries
-- User-friendly dashboard
-- Export data for backup or analysis
-- Responsive design for use on any device
+- **Borrowers** check a credit score, compare lenders, apply for a loan and follow its status.
+- **Lenders** set their interest rate and limit, then approve or reject the applications they receive.
+- Both can message each other.
 
-## Getting Started
+## What is in this repository
 
-### Prerequisites
+| Folder | What it holds |
+| --- | --- |
+| [`frontend`](frontend) | The website, in plain HTML, CSS and JavaScript |
+| [`backend`](backend) | API in Express, with MongoDB |
+| [`ml_model`](ml_model) | Credit-score service in Flask, with a scikit-learn model |
 
-- [Node.js](https://nodejs.org/) (version >= 14)
-- [npm](https://www.npmjs.com/) or [yarn](https://yarnpkg.com/)
+## Run it
 
-### Installation
+You need Node.js, Python and a MongoDB database.
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/sasmit-yadav/RupEasy.git
-   cd RupEasy
-   ```
+```bash
+git clone https://github.com/sasmit-yadav/RupEasy.git
 
-2. **Install dependencies:**
-   ```bash
-   npm install
-   # or
-   yarn install
-   ```
+# API: put your database address in backend/.env as MONGO_URI first
+cd RupEasy/backend
+npm install
+node index.js
 
-3. **Start the development server:**
-   ```bash
-   npm start
-   # or
-   yarn start
-   ```
+# Credit-score service, in a second terminal
+cd RupEasy/ml_model
+pip install -r requirements.txt
+python app.py             # http://localhost:5001
+```
 
-4. **Open your browser and visit:**
-   ```
-   http://localhost:3000
-   ```
+Then set both addresses in [`frontend/config.js`](frontend/config.js) and open `frontend/index.html`.
 
-## Usage
+## Limits
 
-- Add your transactions (income or expense) with categories and descriptions.
-- Review your spending and income trends in the dashboard.
-- Export your data if needed for personal records.
+This is a demo, so do not enter real details.
 
-## Contributing
-
-Contributions are welcome! Please fork the repository and create a pull request with your changes.
-
-1. Fork the repo
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
-## License
-
-This project is licensed under the MIT License.
-
-## Contact
-
-For questions, suggestions, or feedback, feel free to open an issue or contact [sasmit-yadav](https://github.com/sasmit-yadav).
-
----
-Happy budgeting with RupEasy!
+- The credit-score model learned from made-up data. It is not a real credit score.
+- Passwords are not hashed yet, and the API does not check who is calling it.
